@@ -1,0 +1,78 @@
+{
+  "suite": "AbRank-Maturation",
+  "track": "prospective",
+  "n_pairs": 12267,
+  "headline_metric": "loaco_ordinal_auc",
+  "loaco_ordinal_auc": 0.5828,
+  "loaco_sign_auc": 0.6193,
+  "loaco_impact_auc": 0.5639,
+  "cluster_bootstrap": {
+    "n_eligible_clusters": 22,
+    "auc_dir": 0.6193,
+    "auc_impact": 0.5639,
+    "auc_ordinal": 0.5828,
+    "auc_selective_hit": 0.5876,
+    "sign": {
+      "n_clusters": 20,
+      "coverage": "20/22",
+      "mean": 0.6193,
+      "sd": 0.2477,
+      "median": 0.636,
+      "iqr": [
+        0.4671,
+        0.8095
+      ],
+      "cluster_ci95": [
+        0.514,
+        0.721
+      ]
+    },
+    "impact": {
+      "n_clusters": 19,
+      "coverage": "19/22",
+      "mean": 0.5639,
+      "sd": 0.1661,
+      "median": 0.5689,
+      "iqr": [
+        0.4864,
+        0.6103
+      ],
+      "cluster_ci95": [
+        0.5012,
+        0.6295
+      ]
+    },
+    "ordinal": {
+      "n_clusters": 20,
+      "coverage": "20/22",
+      "mean": 0.5828,
+      "sd": 0.19,
+      "median": 0.5819,
+      "iqr": [
+        0.4738,
+        0.699
+      ],
+      "cluster_ci95": [
+        0.506,
+        0.6788
+      ]
+    },
+    "hit": {
+      "n_clusters": 20,
+      "coverage": "20/22",
+      "mean": 0.5876,
+      "sd": 0.1964,
+      "median": 0.5892,
+      "iqr": [
+        0.4732,
+        0.7132
+      ],
+      "cluster_ci95": [
+        0.5083,
+        0.6705
+      ]
+    }
+  },
+  "predictions_tsv": "applications/antibodies-abrank/outputs/abrank_eval_esm150m/predictions_maturation.tsv",
+  "elapsed_sec": 482.8
+}

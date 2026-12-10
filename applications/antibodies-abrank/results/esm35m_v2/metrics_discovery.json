@@ -1,0 +1,15 @@
+{
+  "suite": "AbRank-Discovery",
+  "n_panels": 25,
+  "n_variants_evaluated": 1367,
+  "headline_metrics": [
+    "mean_top_binder_auc",
+    "precision_at_top20_pct"
+  ],
+  "mean_top_binder_auc": 0.5842,
+  "precision_at_top20_pct": 0.2768,
+  "neu_del_at_top20_pct": 0.6451,
+  "mean_spearman_rho": 0.1098,
+  "predictions_tsv": "applications/antibodies-abrank/outputs/abrank_eval_esm35m/predictions_discovery.tsv",
+  "elapsed_sec": 24.51
+}

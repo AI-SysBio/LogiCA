@@ -1,0 +1,105 @@
+{
+  "checkpoint": "applications/antibodies-abrank/outputs/ablang2_esm150m_logica/ablang_esm_logica.pt",
+  "ab_model": "ablang2-paired",
+  "ag_model": "facebook/esm2_t30_150M_UR50D",
+  "holdout_cluster": null,
+  "elapsed_sec": 33017.75,
+  "stage1_history": [
+    {
+      "epoch": 1,
+      "infonce_loss": 0.5536,
+      "prot_gate_eff": 0.09865,
+      "drug_gate_eff": 0.09959
+    },
+    {
+      "epoch": 2,
+      "infonce_loss": 0.4029,
+      "prot_gate_eff": 0.07246,
+      "drug_gate_eff": 0.07119
+    },
+    {
+      "epoch": 3,
+      "infonce_loss": 0.318,
+      "prot_gate_eff": 0.06396,
+      "drug_gate_eff": 0.06198
+    },
+    {
+      "epoch": 4,
+      "infonce_loss": 0.2553,
+      "prot_gate_eff": 0.0625,
+      "drug_gate_eff": 0.05346
+    },
+    {
+      "epoch": 5,
+      "infonce_loss": 0.2346,
+      "prot_gate_eff": 0.05853,
+      "drug_gate_eff": 0.04937
+    }
+  ],
+  "stage2_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.4927,
+      "val_auc_dir": 0.5705,
+      "val_auc_ordinal": 0.5453,
+      "prot_gate_eff": 0.0257,
+      "drug_gate_eff": 0.03677
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4058,
+      "val_auc_dir": 0.706,
+      "val_auc_ordinal": 0.6377,
+      "prot_gate_eff": 0.01781,
+      "drug_gate_eff": 0.0226
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.381,
+      "val_auc_dir": 0.6219,
+      "val_auc_ordinal": 0.5875,
+      "prot_gate_eff": 0.012,
+      "drug_gate_eff": 0.01948
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3637,
+      "val_auc_dir": 0.5997,
+      "val_auc_ordinal": 0.5694,
+      "prot_gate_eff": 0.00783,
+      "drug_gate_eff": 0.01873
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3451,
+      "val_auc_dir": 0.5475,
+      "val_auc_ordinal": 0.5362,
+      "prot_gate_eff": 0.00561,
+      "drug_gate_eff": 0.01944
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.3276,
+      "val_auc_dir": 0.6789,
+      "val_auc_ordinal": 0.629,
+      "prot_gate_eff": 0.00786,
+      "drug_gate_eff": 0.01602
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.3233,
+      "val_auc_dir": 0.4326,
+      "val_auc_ordinal": 0.4636,
+      "prot_gate_eff": 0.00491,
+      "drug_gate_eff": 0.01324
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.3284,
+      "val_auc_dir": 0.5352,
+      "val_auc_ordinal": 0.5293,
+      "prot_gate_eff": 0.00284,
+      "drug_gate_eff": 0.01425
+    }
+  ]
+}

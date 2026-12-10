@@ -1,0 +1,28 @@
+{
+  "suite": "AbRank-Generative",
+  "n_total_generative_designs": 1354,
+  "headline_metrics": [
+    "generative_ordinal_auc",
+    "mean_top_binder_auc",
+    "precision_at_top20_pct",
+    "mean_top20_regret_pkd"
+  ],
+  "n_pairs_evaluated": 5069,
+  "n_antigens_evaluated": 20,
+  "generative_ordinal_auc": 0.4736,
+  "generative_sign_auc": 0.4826,
+  "generative_impact_auc": 0.602,
+  "generative_ordinal_ci95": [
+    0.4414,
+    0.5451
+  ],
+  "n_panels_evaluated": 20,
+  "mean_top_binder_auc": 0.4326,
+  "precision_at_top20_pct": 0.1687,
+  "enrichment_factor_top20": 0.8721,
+  "neu_del_at_top20_pct": 0.7577,
+  "mean_top20_regret_pkd": 0.7974,
+  "mean_spearman_rho": 0.0653,
+  "predictions_tsv": "applications/antibodies-abrank/outputs/abrank_eval_esm35m/predictions_generative.tsv",
+  "elapsed_sec": 243.31
+}

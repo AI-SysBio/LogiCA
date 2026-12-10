@@ -1,0 +1,14 @@
+{
+  "suite": "AbRank-Transfer",
+  "tracks": {
+    "viral_ic50": {
+      "n_pairs": 2967,
+      "n_antigens_evaluated": 2,
+      "auc_ordinal": 0.4491,
+      "auc_dir": 0.4079,
+      "auc_impact": 0.4234
+    }
+  },
+  "predictions_tsv": "applications/antibodies-abrank/outputs/abrank_eval_esm150m/predictions_transfer.tsv",
+  "elapsed_sec": 285.87
+}

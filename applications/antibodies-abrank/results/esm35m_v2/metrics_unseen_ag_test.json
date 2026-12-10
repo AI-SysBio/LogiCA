@@ -1,0 +1,12 @@
+{
+  "suite": "unseen_ag_test",
+  "evaluator": "fallback_3state",
+  "n_pairs": 1010,
+  "n_impactful": 538,
+  "n_neutral": 472,
+  "auc_dir": 0.1907,
+  "auc_impact": 0.7905,
+  "auc_ordinal": 0.2413,
+  "predictions_tsv": "applications/antibodies-abrank/outputs/abrank_eval_esm35m/predictions_unseen_ag_test.tsv",
+  "elapsed_sec": 12.9
+}
