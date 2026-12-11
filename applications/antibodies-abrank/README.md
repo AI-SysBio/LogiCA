@@ -2,7 +2,7 @@
 
 [![AbRank Benchmark](https://img.shields.io/badge/Benchmark-AI--SysBio%2FAbRank-blue.svg)](https://github.com/AI-SysBio/AbRank)
 [![Kaggle Dataset](https://img.shields.io/badge/Kaggle-aurlienplissier%2Fabrank-20BEFF.svg)](https://www.kaggle.com/datasets/aurlienplissier/abrank)
-[![HF Checkpoints](https://img.shields.io/badge/HuggingFace-Yale--CompBio%2Flogica--abag-FFD21E.svg)](https://huggingface.co/Yale-CompBio/logica-abag)
+[![HF Checkpoints](https://img.shields.io/badge/HuggingFace-AI--SysBio%2FAbrank-FFD21E.svg)](https://huggingface.co/AI-SysBio/Abrank)
 
 This subfolder applies the model-agnostic **`logica`** Python library to couple paired antibody/nanobody repertoire foundation models (**`ablang2-paired`**, representing `VH|VL` or single-domain `VHH|`) with antigen protein language models (**`facebook/esm2_t12_35M_UR50D`**, `150M`, or `650M`) via native-head-preserving Gated Cross-Attention, evaluating on the public [**AbRank v2**](https://github.com/AI-SysBio/AbRank) benchmark and on crystal structures downloaded from [**SAbDab2**](https://sabdab.opig.stats.ox.ac.uk/).
 
@@ -10,22 +10,33 @@ This subfolder applies the model-agnostic **`logica`** Python library to couple 
 
 ## 1. Pretrained Model Weights (Hugging Face)
 
-Official pretrained `AbLang2-Paired` $\leftrightarrow$ `ESM-2` LogiCA weights are hosted on Hugging Face Hub at [**`Yale-CompBio/logica-abag`**](https://huggingface.co/Yale-CompBio/logica-abag) and auto-downloaded (with automatic LoRA merging) by `LogiCA.from_checkpoint(...)`:
+Official pretrained `AbLang2-Paired` $\leftrightarrow$ `ESM-2` LogiCA weights (trained with non-zero `tanh` cross-attention gates, `AbLang2` + `ESM-2` late-layer LoRA, post-Stage-1 frozen KL anchoring, and best-validation checkpoint selection) are hosted on Hugging Face Hub at [**`AI-SysBio/Abrank`**](https://huggingface.co/AI-SysBio/Abrank) and auto-downloaded (with automatic LoRA merging) by `LogiCA.from_checkpoint(...)`:
 
 | Scale | Antibody BioFM | Antigen BioFM | Hugging Face Checkpoint |
 | :--- | :--- | :--- | :--- |
-| **`esm35m`** | `ablang2-paired` | `facebook/esm2_t12_35M_UR50D` | [`Yale-CompBio/logica-abag` (`checkpoints/esm35m/best.pt`)](https://huggingface.co/Yale-CompBio/logica-abag/blob/main/checkpoints/esm35m/best.pt) · [`train_summary.json`](https://huggingface.co/Yale-CompBio/logica-abag/blob/main/checkpoints/esm35m/train_summary.json) |
+| **`esm35m`** | `ablang2-paired` | `facebook/esm2_t12_35M_UR50D` | [`AI-SysBio/Abrank` (`checkpoints/esm35m/best.pt`)](https://huggingface.co/AI-SysBio/Abrank/blob/main/checkpoints/esm35m/best.pt) · [`train_summary.json`](https://huggingface.co/AI-SysBio/Abrank/blob/main/checkpoints/esm35m/train_summary.json) |
+| **`esm150m`** | `ablang2-paired` | `facebook/esm2_t30_150M_UR50D` | [`AI-SysBio/Abrank` (`checkpoints/esm150m/best.pt`)](https://huggingface.co/AI-SysBio/Abrank/blob/main/checkpoints/esm150m/best.pt) · [`train_summary.json`](https://huggingface.co/AI-SysBio/Abrank/blob/main/checkpoints/esm150m/train_summary.json) |
 
-### Reference Structural & Benchmark Evaluation (`esm35m`)
+*(The legacy v1 checkpoint at `Yale-CompBio/logica-abag` remains supported as a backward-compatible alias in `LogiCA.from_checkpoint`.)*
 
-- **SAbDab2 `<5 Å` Contact Localization (25 non-redundant crystal complexes, zero structural supervision):**
-  - Single-pass KL-1D Paratope AUROC / AUPR: **`0.7398`** / `0.3223`
-  - 2D Dependency Profile (`Dep2D-1D`) AUROC / AUPR: **`0.7925`** / `0.3980` (2D Pair AUROC: `0.6561`)
-  - Top-10 CDR / `<5 Å` Contact Fraction: **`56.4%`** / **`40.4%`**
-- **SAbDab2 CDR-H3 Coordinate Gibbs Sampling (25 complexes, Holo vs. Unconditional Apo `AbLang2`):**
-  - Native CDR-H3 Sequence Recovery: **`0.5360`** (Holo) vs. `0.5250` (Apo)
-  - Mean Native-Logit Score: **`0.7873`** (Holo) vs. `0.7127` (Apo) · Effective Diversity $N_{\text{eff}} = \mathbf{11.13}$
-- **AbRank Benchmark Split Note:** The released `esm35m` checkpoint was trained on `splits/unseen_ag/train.tsv` (`holdout_cluster=None`; strictly held-out `unseen_ag/test.tsv` L1–L3 per-antigen Impact AUC = **`0.6451`**). For strict 22-cluster LOACO evaluation on `AbRank-Maturation` or 26-cluster LOACO on `AbRank-Generative`, train per-cluster folds using `--holdout-cluster` in `scripts/02_train_ablang_esm_logica.py`.
+### Reference Structural & Benchmark Evaluation (`esm35m` & `esm150m`)
+
+Full JSON/CSV evaluation summaries are tracked under [`results/esm35m_v2/`](results/esm35m_v2/) and [`results/esm150m_v2/`](results/esm150m_v2/).
+
+| Evaluation Benchmark | **`esm35m`** (`AI-SysBio/Abrank`) | **`esm150m`** (`AI-SysBio/Abrank`) |
+| :--- | :---: | :---: |
+| **SAbDab2 `<5 Å` Single-Pass `KL-1D` AUROC / AUPR** (25 complexes, zero 3D labels) | **`0.7823`** / **`0.4193`** | **`0.7829`** / `0.3996` |
+| **SAbDab2 `<5 Å` 2D Dependency `Dep2D-1D` AUROC / AUPR** | `0.7611` / `0.3744` | **`0.7815`** / **`0.3829`** |
+| **SAbDab2 `<5 Å` 2D Residue-Pair AUROC** | `0.6756` | **`0.6777`** |
+| **SAbDab2 Top-10 CDR / `<5 Å` Contact Fraction** | **`53.2%`** / `37.2%` | `48.8%` / **`38.4%`** |
+| **SAbDab2 CDR-H3 Gibbs Mean Score (Holo vs. Apo) & $N_{\text{eff}}$** | **`1.3746`** vs. `0.7300` ($N_{\text{eff}}=10.94$) | **`1.2575`** vs. `0.7340` ($N_{\text{eff}}=10.77$) |
+| **SAbDab2 CDR-H3 Gibbs Native / Contact Recovery (Holo)** | **`0.5266`** / **`0.4908`** | `0.5149` / `0.4616` |
+| **Strictly Held-Out `unseen_ag/val` Peak (Sign / Ordinal AUC)** | `0.5789` / `0.5528` (ep 5) | **`0.7060`** / **`0.6377`** (ep 2) |
+| **Strictly Held-Out `unseen_ag/test` `L1–L3` Per-Ag Macro (Sign / Ordinal / Hit)** | **`0.5704`** / **`0.5717`** / **`0.5750`** | `0.3732` / `0.3989` / `0.3996` |
+| **`AbRank-Discovery` (25 panels: Top-Binder AUC / Prec@20% / Spearman $\rho$)** | **`0.5842`** / **`0.2768`** / **`+0.1098`** | `0.5241` / `0.2238` / `+0.0478` |
+| **`AbRank-Generative` (1,354 designs: Ordinal / Sign / Impact / Spearman $\rho$)** | `0.4736` / `0.4826` / **`0.6020`** / `+0.0653` | **`0.5425`** / **`0.5575`** / `0.5757` / **`+0.0848`** |
+
+- **AbRank Benchmark Split Note:** Both released checkpoints were trained on `splits/unseen_ag/train.tsv` (`holdout_cluster=None`) and evaluated strictly without overlap on `unseen_ag/val.tsv` and `unseen_ag/test.tsv` (`L1–L3`, 556 pairs). For strict 22-cluster LOACO evaluation on `AbRank-Maturation` or 26-cluster LOACO on `AbRank-Generative`, train per-cluster folds using `--holdout-cluster AgClust-001` etc. in `scripts/02_train_ablang_esm_logica.py`.
 
 ---
 
@@ -54,7 +65,7 @@ pip install "git+https://github.com/AI-SysBio/AbRank.git"
 
 ## 4. Step-by-Step Reproducibility Pipeline
 
-All scripts accept either `--kaggle-dataset aurlienplissier/abrank` (auto-downloaded & cached via `kagglehub`) **or** `--abrank-dir /path/to/AbRank/data/benchmark` (or environment variable `ABRANK_DATA_DIR`), and accept `--checkpoint Yale-CompBio/logica-abag` (or any local `.pt` checkpoint).
+All scripts accept either `--kaggle-dataset aurlienplissier/abrank` (auto-downloaded & cached via `kagglehub`) **or** `--abrank-dir /path/to/AbRank/data/benchmark` (or environment variable `ABRANK_DATA_DIR`), and accept `--checkpoint AI-SysBio/Abrank` (`--scale esm35m` or `--scale esm150m`, or any local `.pt` checkpoint).
 
 ```bash
 # Step 1: Fetch & verify all AbRank master tables and 4 Core Community Suites
@@ -70,7 +81,7 @@ python applications/antibodies-abrank/scripts/02_train_ablang_esm_logica.py \
 # Optional: Leave-One-Antigen-Cluster-Out (LOACO) fold training for `AbRank-Maturation`
 python applications/antibodies-abrank/scripts/02_train_ablang_esm_logica.py \
     --kaggle-dataset aurlienplissier/abrank \
-    --holdout-cluster AgClust_001 \
+    --holdout-cluster AgClust-001 \
     --device cuda:0
 
 # Optional: Single-BioFM antibody logit fine-tuning (`partner=None`)
@@ -82,12 +93,12 @@ python applications/antibodies-abrank/scripts/02_train_ablang_esm_logica.py \
 # Step 3: Evaluate on AbRank suites (`unseen_ag_test`, `maturation`, `discovery`, `generative`, `transfer`)
 python applications/antibodies-abrank/scripts/03_evaluate_on_abrank.py \
     --suite unseen_ag_test \
-    --checkpoint Yale-CompBio/logica-abag \
+    --checkpoint AI-SysBio/Abrank --scale esm35m \
     --kaggle-dataset aurlienplissier/abrank
 
 python applications/antibodies-abrank/scripts/03_evaluate_on_abrank.py \
     --suite generative \
-    --checkpoint Yale-CompBio/logica-abag \
+    --checkpoint AI-SysBio/Abrank --scale esm150m \
     --kaggle-dataset aurlienplissier/abrank
 
 # Verify submission TSV independently with AI-SysBio/AbRank's official CLI:
@@ -98,19 +109,19 @@ python -m abrank.evaluate \
 
 # Step 4: Single-Complex Antigen -> Paratope Dependency Map & CDR-H3 Coordinate Gibbs Design
 python applications/antibodies-abrank/scripts/04_paratope_dependency_and_gibbs.py \
-    --checkpoint Yale-CompBio/logica-abag \
+    --checkpoint AI-SysBio/Abrank --scale esm35m \
     --kaggle-dataset aurlienplissier/abrank
 
 # Step 5: Download SAbDab2 Structures, Extract `<5 Å` Paratope Contacts, Dependency Maps & AbLang2–ESM-2 Gibbs Evaluation
 python applications/antibodies-abrank/scripts/05_sabdab_dependency_and_gibbs.py \
-    --hf-repo Yale-CompBio/logica-abag \
+    --hf-repo AI-SysBio/Abrank --scale esm35m \
     --max-complexes 25 \
     --design-mode cdrh3 \
     --device cuda:0
 
 # Target specific crystal complexes (e.g. Trastuzumab-HER2 1N8Z, HyHEL-10 1FDL, Bevacizumab-VEGF 2FJG)
 python applications/antibodies-abrank/scripts/05_sabdab_dependency_and_gibbs.py \
-    --hf-repo Yale-CompBio/logica-abag \
+    --hf-repo AI-SysBio/Abrank --scale esm150m \
     --pdb-ids 1N8Z,1FDL,2FJG \
     --design-mode cdrh3 \
     --device cpu
@@ -125,8 +136,8 @@ To run a quick end-to-end CPU verification of any script (including live SAbDab2
 ```python
 from logica import LogiCA, plot_dependency_map, plot_gibbs_design
 
-# Load official pretrained AbLang2-Paired + ESM-2 (35M) LogiCA checkpoint from Hugging Face Hub
-model = LogiCA.from_checkpoint("Yale-CompBio/logica-abag", scale="esm35m", device="cpu")
+# Load official pretrained AbLang2-Paired + ESM-2 LogiCA checkpoint from Hugging Face Hub (`esm35m` or `esm150m`)
+model = LogiCA.from_checkpoint("AI-SysBio/Abrank", scale="esm35m", device="cpu")
 
 # Paired Trastuzumab Fv (`VH|VL`) + HER2 ectodomain antigen
 ab_wt = f"{trastuzumab_vh}|{trastuzumab_vl}"

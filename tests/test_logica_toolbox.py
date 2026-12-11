@@ -541,4 +541,16 @@ def test_discover_transformer_layers_matches_ablang2_encoder_blocks() -> None:
     assert len(lora_params) == 16
 
 
+def test_abag_hf_preset_constants_and_scales() -> None:
+    """Verifies AI-SysBio/Abrank default HF repo, esm35m/esm150m scales, and legacy alias."""
+    from logica.model import ABAG_LOGICA_HF_ALIASES, ABAG_LOGICA_HF_REPO, ABAG_LOGICA_SCALES
+
+    assert ABAG_LOGICA_HF_REPO == "AI-SysBio/Abrank"
+    assert ABAG_LOGICA_HF_ALIASES["AI-SysBio/Abrank"] == "AI-SysBio/Abrank"
+    assert ABAG_LOGICA_HF_ALIASES["Yale-CompBio/logica-abag"] == "Yale-CompBio/logica-abag"
+    assert ABAG_LOGICA_SCALES["esm35m"] == "checkpoints/esm35m/best.pt"
+    assert ABAG_LOGICA_SCALES["esm150m"] == "checkpoints/esm150m/best.pt"
+
+
+
 

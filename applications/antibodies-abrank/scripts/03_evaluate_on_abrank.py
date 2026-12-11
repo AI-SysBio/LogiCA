@@ -128,7 +128,7 @@ def main() -> None:
         "--checkpoint",
         type=str,
         default=None,
-        help="Trained LogiCA `.pt` path or Hugging Face repo (e.g. `Yale-CompBio/logica-abag`); zero-shot if omitted",
+        help="Trained LogiCA `.pt` path or Hugging Face repo (e.g. `AI-SysBio/Abrank`); zero-shot if omitted",
     )
     parser.add_argument("--scale", type=str, default="esm35m", help="Checkpoint scale when loading from Hugging Face Hub")
     parser.add_argument("--ab-model", type=str, default="ablang2-paired")

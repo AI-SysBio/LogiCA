@@ -45,10 +45,19 @@ YALE_PROTEIN_LIGAND_SCALES: dict[str, tuple[str, str]] = {
     "650m": ("facebook/esm2_t33_650M_UR50D", "checkpoints/650m/best.pt"),
 }
 TCR_LOGICA_HF_REPO = "ydchen/logica-tcr"
-ABAG_LOGICA_HF_REPO = "Yale-CompBio/logica-abag"
+ABAG_LOGICA_HF_REPO = "AI-SysBio/Abrank"
+LEGACY_ABAG_LOGICA_HF_REPO = "Yale-CompBio/logica-abag"
+ABAG_LOGICA_HF_ALIASES: dict[str, str] = {
+    "AI-SysBio/Abrank": "AI-SysBio/Abrank",
+    "AI-SysBio/AbRank": "AI-SysBio/Abrank",
+    "AI-SysBio/abrank": "AI-SysBio/Abrank",
+    "Yale-CompBio/logica-abag": "Yale-CompBio/logica-abag",
+}
 ABAG_LOGICA_SCALES: dict[str, str] = {
     "esm35m": "checkpoints/esm35m/best.pt",
     "35m": "checkpoints/esm35m/best.pt",
+    "esm150m": "checkpoints/esm150m/best.pt",
+    "150m": "checkpoints/esm150m/best.pt",
 }
 
 
@@ -407,8 +416,8 @@ class LogiCA(nn.Module):
           - ``LogiCA.from_checkpoint("ydchen/logica-tcr", subfolder="dual-anchored-ratio5")``
             (subfolders: ``"tcr-anchored-neg1"``, ``"tcr-anchored-neg5"``,
             ``"pep-anchored-neg1"``, ``"pep-anchored-neg5"``, ``"dual-anchored-ratio5"``)
-          - ``LogiCA.from_checkpoint("Yale-CompBio/logica-abag", scale="esm35m")``
-            (scales: ``"esm35m"``)
+          - ``LogiCA.from_checkpoint("AI-SysBio/Abrank", scale="esm35m")``
+            (scales: ``"esm35m"``, ``"esm150m"``; legacy alias ``"Yale-CompBio/logica-abag"``)
           - ``LogiCA.from_checkpoint("/path/to/saved_checkpoint.pt")``
         """
         target = str(repo_or_path)
@@ -440,19 +449,20 @@ class LogiCA(nn.Module):
             model.load_v1_protein_ligand_state_dict(sd)
             return model.to(device).eval()
 
-        # Case 1b: Official Yale-CompBio/logica-abag Antibody–Antigen checkpoints
-        if target == ABAG_LOGICA_HF_REPO:
+        # Case 1b: Official AI-SysBio/Abrank (and legacy Yale-CompBio/logica-abag) Antibody–Antigen checkpoints
+        if target in ABAG_LOGICA_HF_ALIASES:
+            hf_repo_id = ABAG_LOGICA_HF_ALIASES[target]
             eff_scale = scale or subfolder or "esm35m"
             if eff_scale not in ABAG_LOGICA_SCALES:
                 raise ValueError(
-                    f"Unknown scale {eff_scale!r} for {ABAG_LOGICA_HF_REPO}; "
+                    f"Unknown scale {eff_scale!r} for {hf_repo_id}; "
                     f"choose from {sorted(ABAG_LOGICA_SCALES)}"
                 )
             from huggingface_hub import hf_hub_download
 
             local_path = Path(
                 hf_hub_download(
-                    repo_id=ABAG_LOGICA_HF_REPO,
+                    repo_id=hf_repo_id,
                     filename=ABAG_LOGICA_SCALES[eff_scale],
                     cache_dir=cache_dir,
                 )
@@ -479,7 +489,7 @@ class LogiCA(nn.Module):
                 device=device,
             )
 
-        # Case 3: Local directory or file (including downloaded Yale-CompBio/logica-abag `.pt`)
+        # Case 3: Local directory or file (including downloaded AI-SysBio/Abrank `.pt`)
         if local_path.is_dir():
             return cls._load_tcr_checkpoint_dir(
                 local_path,

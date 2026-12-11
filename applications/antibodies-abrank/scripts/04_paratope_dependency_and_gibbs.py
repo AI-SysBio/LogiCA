@@ -59,8 +59,8 @@ def main() -> None:
     parser.add_argument(
         "--checkpoint",
         type=str,
-        default="Yale-CompBio/logica-abag",
-        help="Trained LogiCA `.pt` path or Hugging Face repo (default: `Yale-CompBio/logica-abag`; pass `none` for untrained)",
+        default="AI-SysBio/Abrank",
+        help="Trained LogiCA `.pt` path or Hugging Face repo (default: `AI-SysBio/Abrank`; pass `none` for untrained)",
     )
     parser.add_argument("--scale", type=str, default="esm35m", help="Checkpoint scale when loading from Hugging Face Hub")
     parser.add_argument("--ab-model", type=str, default="ablang2-paired")
@@ -108,7 +108,7 @@ def main() -> None:
     cdrh3_pos = detect_cdrh3_positions_0based(vh)
 
     device = torch.device(args.device)
-    if args.smoke_test and args.checkpoint == "Yale-CompBio/logica-abag":
+    if args.smoke_test and args.checkpoint == "AI-SysBio/Abrank":
         args.checkpoint = None
     if args.checkpoint is not None and str(args.checkpoint).lower() != "none":
         model = LogiCA.from_checkpoint(args.checkpoint, scale=args.scale, device=device)
